@@ -358,6 +358,22 @@ def transfusions_by_blood_group():
 
 
 # ==================================================
+# MONTHLY REPORTS (REDCap: blood bank, MTRH, patient orders)
+# Totals only, built by tools/build_reports.py. Login required (/api/).
+# ==================================================
+
+REPORTS_PATH = Path(__file__).resolve().parent / "data" / "reports.json"
+
+
+@app.route("/api/reports")
+def reports():
+
+    if not REPORTS_PATH.exists():
+        return jsonify({"error": "Monthly reports have not been built yet (run tools/build_reports.py)."}), 404
+    return app.response_class(REPORTS_PATH.read_text(encoding="utf-8"), mimetype="application/json")
+
+
+# ==================================================
 # RUN FLASK
 # ==================================================
 

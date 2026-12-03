@@ -1,8 +1,8 @@
 /**
  * UHAI public website: small, dependency-free interactions.
- * Navigation, scroll reveal and count-up, heading and hero motion, heartbeat
- * line, tilting cards, step-tabs with self-drawing pictures, monthly
- * collections chart, photo lightbox, FAQ accordion, contact form.
+ * Navigation (see-through over the home-page photo), scroll reveal and
+ * count-up, heading and hero motion, tilting cards, monthly collections
+ * chart, photo lightbox, FAQ accordion, contact form.
  * Movement is skipped for people who ask their device for reduced motion.
  */
 
@@ -175,46 +175,10 @@
   }
 
   // ------------------------------------------------------------------
-  // Heartbeat line under the home-page hero: a trace runs along it, and the
-  // beats near a mouse pointer grow taller
-  // ------------------------------------------------------------------
-  const pulse = document.querySelector('[data-pulse]');
-  if (pulse) {
-    const lines = pulse.querySelectorAll('path');
-    const WIDTH = 1200, BASE = 44, GAP = 240;
-    // One beat as [x, y] steps from the baseline: P wave, QRS spike, T wave
-    const BEAT = [[0, 0], [10, -3], [20, 0], [30, 0], [34, 4], [40, -24], [46, 10], [50, 0], [64, 0], [72, -6], [82, 0]];
-    let pointerX = null;
-
-    const drawPulse = () => {
-      let d = `M0 ${BASE}`;
-      for (let x0 = 60; x0 < WIDTH; x0 += GAP) {
-        const near = pointerX === null ? 0 : Math.exp(-Math.pow(x0 + 40 - pointerX, 2) / (2 * 110 * 110));
-        const height = 1 + near * 0.7;
-        BEAT.forEach(([dx, dy]) => { d += ` L${x0 + dx} ${(BASE + dy * height).toFixed(1)}`; });
-      }
-      d += ` L${WIDTH} ${BASE}`;
-      lines.forEach(line => line.setAttribute('d', d));
-    };
-    drawPulse();
-
-    if (!reduceMotion && finePointer) {
-      const area = pulse.closest('.hero') || pulse;
-      let queued = false;
-      area.addEventListener('pointermove', e => {
-        const r = pulse.getBoundingClientRect();
-        pointerX = (e.clientX - r.left) / r.width * WIDTH;
-        if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; drawPulse(); }); }
-      });
-      area.addEventListener('pointerleave', () => { pointerX = null; drawPulse(); });
-    }
-  }
-
-  // ------------------------------------------------------------------
   // Cards lean towards a mouse pointer, with a soft light where it points
   // ------------------------------------------------------------------
   if (!reduceMotion && finePointer) {
-    document.querySelectorAll('.explore__card, .drive, .team__card').forEach(card => {
+    document.querySelectorAll('.explore__card, .drive, .team__card, .impact-card').forEach(card => {
       card.classList.add('tilt');
       card.addEventListener('pointermove', e => {
         const r = card.getBoundingClientRect();
@@ -227,78 +191,6 @@
       card.addEventListener('pointerleave', () => { card.style.transform = ''; });
     });
   }
-
-  // ------------------------------------------------------------------
-  // Step pictures draw their outlines, then their shapes fill in: when the
-  // section first comes into view and each time another tab is opened
-  // ------------------------------------------------------------------
-  function drawArt(svg) {
-    if (!svg || reduceMotion || !svg.animate) return;
-    // The first three shapes are the picture's background card and decorative circles
-    [...svg.querySelectorAll('path, rect, circle')].slice(3).forEach((shape, i) => {
-      shape.getAnimations().forEach(a => a.cancel());
-      const delay = i * 70;
-      const stroke = shape.getAttribute('stroke');
-      const fill = shape.getAttribute('fill');
-
-      if (stroke && stroke !== 'none' && !shape.hasAttribute('stroke-dasharray')) {
-        const length = shape.getTotalLength();
-        shape.animate([
-          { strokeDasharray: `${length} ${length}`, strokeDashoffset: length },
-          { strokeDasharray: `${length} ${length}`, strokeDashoffset: 0 }
-        ], { duration: 700, delay, easing: 'cubic-bezier(.2, .7, .2, 1)', fill: 'backwards' });
-      }
-      if (fill && fill !== 'none') {
-        shape.animate([{ fillOpacity: 0 }, { fillOpacity: 1 }], { duration: 450, delay: delay + 300, fill: 'backwards' });
-      }
-      if (shape.hasAttribute('stroke-dasharray')) {
-        shape.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, delay: delay + 300, fill: 'backwards' });
-      }
-    });
-  }
-
-  if ('IntersectionObserver' in window) {
-    const artIo = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      drawArt(entry.target.querySelector('.steps__panel:not([hidden]) .steps__svg'));
-      artIo.unobserve(entry.target);
-    }), { threshold: 0.35 });
-    document.querySelectorAll('[data-steps]').forEach(root => artIo.observe(root));
-  }
-
-  // ------------------------------------------------------------------
-  // Step-tabs (What UHAI does): click/tap, hover with a mouse, arrow keys
-  // ------------------------------------------------------------------
-  document.querySelectorAll('[data-steps]').forEach(root => {
-    const tabs = [...root.querySelectorAll('[role="tab"]')];
-    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-    function select(tab, focus) {
-      if (tab.getAttribute('aria-selected') === 'true') { if (focus) tab.focus(); return; }
-      tabs.forEach(t => {
-        const on = t === tab;
-        const panel = document.getElementById(t.getAttribute('aria-controls'));
-        t.setAttribute('aria-selected', String(on));
-        t.tabIndex = on ? 0 : -1;
-        panel.hidden = !on;
-        panel.classList.toggle('is-entering', on && !reduceMotion);
-        if (on) drawArt(panel.querySelector('.steps__svg'));
-      });
-      if (focus) tab.focus();
-    }
-
-    tabs.forEach((tab, i) => {
-      tab.addEventListener('click', () => select(tab, false));
-      if (canHover) tab.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') select(tab, false); });
-      tab.addEventListener('keydown', e => {
-        const go = j => { e.preventDefault(); select(tabs[(j + tabs.length) % tabs.length], true); };
-        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') go(i + 1);
-        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') go(i - 1);
-        else if (e.key === 'Home') go(0);
-        else if (e.key === 'End') go(tabs.length - 1);
-      });
-    });
-  });
 
   // ------------------------------------------------------------------
   // Monthly collections (home page). Figures come from reported_figures.js,

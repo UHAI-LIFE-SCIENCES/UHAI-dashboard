@@ -42,48 +42,57 @@
 </script>
 {%- endmacro %}
 
-{# Vector illustrations for the "What UHAI does" step-tabs (square, scale without blur) #}
-{% macro step_art(key) -%}
-<svg viewBox="0 0 240 240" class="steps__svg">
-    <rect width="240" height="240" rx="28" fill="#f8eaf7"/>
-    <circle cx="190" cy="52" r="26" fill="#fff0f7"/>
-    <circle cx="48" cy="196" r="18" fill="#fff"/>
-{%- if key == 'access' %}
-    {# Donors gathering around a blood drop #}
-    <circle cx="62" cy="96" r="16" fill="#880275"/>
-    <path d="M34 150c0-18 12-30 28-30s28 12 28 30z" fill="#880275"/>
-    <circle cx="178" cy="96" r="16" fill="#5f0152"/>
-    <path d="M150 150c0-18 12-30 28-30s28 12 28 30z" fill="#5f0152"/>
-    <path d="M120 44c22 30 36 50 36 72a36 36 0 0 1-72 0c0-22 14-42 36-72z" fill="#fe1980"/>
-    <path d="M120 98v34M103 115h34" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
-    <path d="M34 176h172" stroke="#ecd2e8" stroke-width="6" stroke-linecap="round"/>
-{%- elif key == 'processing' %}
-    {# Storage unit with a thermometer and a steady temperature line #}
-    <rect x="40" y="48" width="104" height="148" rx="14" fill="#fff" stroke="#880275" stroke-width="6"/>
-    <path d="M40 102h104" stroke="#880275" stroke-width="6"/>
-    <path d="M58 70v14M58 122v22" stroke="#880275" stroke-width="6" stroke-linecap="round"/>
-    <rect x="76" y="124" width="22" height="36" rx="5" fill="#fe1980"/>
-    <rect x="104" y="124" width="22" height="36" rx="5" fill="#fe1980" opacity=".7"/>
-    <rect x="166" y="56" width="26" height="104" rx="13" fill="#fff" stroke="#5f0152" stroke-width="6"/>
-    <circle cx="179" cy="172" r="22" fill="#fe1980" stroke="#5f0152" stroke-width="6"/>
-    <path d="M179 150V96" stroke="#fe1980" stroke-width="10" stroke-linecap="round"/>
-    <path d="M40 214h40l10-12 10 24 10-12h44" fill="none" stroke="#880275" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-{%- else %}
-    {# Central inventory linked to hospitals #}
-    <path d="M120 120L56 64M120 120l64-56M120 120l-64 64M120 120l64 64" stroke="#ecd2e8" stroke-width="8" stroke-linecap="round"/>
-    <path d="M120 120L56 64M120 120l64 64" stroke="#880275" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/>
-    <rect x="36" y="44" width="40" height="40" rx="10" fill="#fff" stroke="#880275" stroke-width="5"/>
-    <path d="M56 54v20M46 64h20" stroke="#fe1980" stroke-width="5" stroke-linecap="round"/>
-    <rect x="164" y="44" width="40" height="40" rx="10" fill="#fff" stroke="#880275" stroke-width="5"/>
-    <path d="M184 54v20M174 64h20" stroke="#fe1980" stroke-width="5" stroke-linecap="round"/>
-    <rect x="36" y="164" width="40" height="40" rx="10" fill="#fff" stroke="#880275" stroke-width="5"/>
-    <path d="M56 174v20M46 184h20" stroke="#fe1980" stroke-width="5" stroke-linecap="round"/>
-    <rect x="164" y="164" width="40" height="40" rx="10" fill="#fff" stroke="#880275" stroke-width="5"/>
-    <path d="M184 174v20M174 184h20" stroke="#fe1980" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="120" cy="120" r="34" fill="#880275"/>
-    <path d="M120 98c10 13 16 22 16 30a16 16 0 0 1-32 0c0-8 6-17 16-30z" fill="#fff"/>
-{%- endif %}
+{# A small picture for each impact figure (keys: IMPACT in app/site_content.py).
+   Bars grow and dots fill in when the card scrolls into view (site.css .iv-*). #}
+{% macro impact_visual(item) -%}
+{%- if item.key == 'drives' -%}
+<svg viewBox="0 0 240 120" preserveAspectRatio="xMinYMid meet" class="iv" role="img" aria-label="{{ item.split[0] }} outdoor and {{ item.split[1] }} in-house drives">
+    {%- for i in range(item.n) %}
+    <circle class="iv-dot {{ 'iv-dot--a' if i < item.split[0] else 'iv-dot--b' }}" style="--i:{{ i }}"
+            cx="{{ 14 + (i % 12) * 19 }}" cy="{{ 14 + (i // 12) * 22 }}" r="7"/>
+    {%- endfor %}
+    <circle class="iv-dot--a" cx="14" cy="104" r="5"/><text x="24" y="108" class="iv-txt">{{ item.split[0] }} outdoor</text>
+    <circle class="iv-dot--b" cx="118" cy="104" r="5"/><text x="128" y="108" class="iv-txt">{{ item.split[1] }} in-house</text>
 </svg>
+{%- elif item.key == 'pints' -%}
+<svg viewBox="0 0 240 120" preserveAspectRatio="xMinYMid meet" class="iv" role="img" aria-label="{{ '{:,}'.format(item.n) }} pints raised, supporting about {{ '{:,}'.format(item.patients) }} patients">
+    <text x="0" y="18" class="iv-txt">Pints raised</text>
+    <rect x="0" y="26" width="232" height="18" rx="9" class="iv-track"/>
+    <rect x="0" y="26" width="{{ (232 * item.n / item.patients) | round(1) }}" height="18" rx="9" class="iv-grow iv-fill--a"/>
+    <text x="0" y="74" class="iv-txt">Patients supported (estimate)</text>
+    <rect x="0" y="82" width="232" height="18" rx="9" class="iv-track"/>
+    <rect x="0" y="82" width="232" height="18" rx="9" class="iv-grow iv-fill--b" style="--d:.25s"/>
+    <text x="232" y="116" class="iv-txt iv-txt--end">≈ {{ '{:,}'.format(item.patients) }}</text>
+</svg>
+{%- elif item.key in ('recurring',) -%}
+{%- set r = 44 -%}{%- set len = 2 * 3.14159 * r -%}
+<svg viewBox="0 0 240 120" preserveAspectRatio="xMinYMid meet" class="iv" role="img" aria-label="{{ item.pct }}% more donors who return">
+    <circle cx="60" cy="60" r="{{ r }}" class="iv-ring-track"/>
+    <circle cx="60" cy="60" r="{{ r }}" class="iv-ring" transform="rotate(-90 60 60)"
+            style="--len:{{ len | round(1) }};--on:{{ (len * item.pct / 100) | round(1) }}"/>
+    <text x="60" y="66" class="iv-big" text-anchor="middle">+{{ item.pct }}%</text>
+    <text x="126" y="52" class="iv-txt">Donors who</text>
+    <text x="126" y="70" class="iv-txt">come back</text>
+</svg>
+{%- elif item.key == 'waste' -%}
+<svg viewBox="0 0 240 120" preserveAspectRatio="xMinYMid meet" class="iv" role="img" aria-label="Blood wasted cut by {{ item.pct }}%">
+    <text x="0" y="18" class="iv-txt">Wasted before</text>
+    <rect x="0" y="26" width="232" height="18" rx="9" class="iv-grow iv-fill--b"/>
+    <text x="0" y="74" class="iv-txt">Wasted now</text>
+    <rect x="0" y="82" width="232" height="18" rx="9" class="iv-track"/>
+    <rect x="0" y="82" width="{{ (232 * (100 - item.pct) / 100) | round(1) }}" height="18" rx="9" class="iv-grow iv-fill--a" style="--d:.25s"/>
+    <text x="232" y="116" class="iv-txt iv-txt--end">−{{ item.pct }}%</text>
+</svg>
+{%- elif item.key == 'cost' -%}
+<svg viewBox="0 0 240 120" preserveAspectRatio="xMinYMid meet" class="iv" role="img" aria-label="Cost per drive down from more than US${{ '{:,}'.format(item.before) }} to US${{ item.now }}">
+    <text x="0" y="18" class="iv-txt">Usual cost per drive</text>
+    <rect x="0" y="26" width="232" height="18" rx="9" class="iv-grow iv-fill--b"/>
+    <text x="232" y="62" class="iv-txt iv-txt--end">US${{ '{:,}'.format(item.before) }}+</text>
+    <text x="0" y="80" class="iv-txt">UHAI drive</text>
+    <rect x="0" y="88" width="232" height="18" rx="9" class="iv-track"/>
+    <rect x="0" y="88" width="{{ (232 * item.now / item.before) | round(1) }}" height="18" rx="9" class="iv-grow iv-fill--a" style="--d:.25s"/>
+</svg>
+{%- endif -%}
 {%- endmacro %}
 
 {# Social media marks, single colour (currentColor) #}

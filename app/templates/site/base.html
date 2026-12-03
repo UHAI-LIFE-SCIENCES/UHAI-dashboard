@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% if page_title %}{{ page_title }} · UHAI Life Sciences{% else %}UHAI Life Sciences · {{ c.TAGLINE }}{% endif %}</title>
-    <meta name="description" content="{{ c.TAGLINE }}. {% block description %}UHAI Life Sciences runs blood drives with the Eldoret Regional Blood Transfusion Centre and plans each drive with a forecasting model.{% endblock %}">
+    <meta name="description" content="{{ c.TAGLINE }}. {% block description %}UHAI Life Sciences strengthens the blood supply chain in Kenya through three pillars: access, processing and distribution.{% endblock %}">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="UHAI Life Sciences">
     <meta property="og:title" content="{% if page_title %}{{ page_title }} · {% endif %}UHAI Life Sciences: {{ c.TAGLINE }}">
@@ -17,7 +17,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/uhai-base.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
     <script>document.documentElement.classList.replace('no-js', 'js');</script>
@@ -26,7 +26,7 @@
     <a class="skip-link" href="#main">Skip to content</a>
 
     {% set nav = [
-        (url_for('site_about'), 'about', 'About UHAI'),
+        (url_for('site_about'), 'about', 'About'),
         (url_for('site_why'), 'why', 'Why UHAI'),
         (url_for('site_faqs'), 'faqs', 'FAQs'),
         (url_for('site_contact'), 'contact', 'Contact'),

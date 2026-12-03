@@ -18,7 +18,11 @@
   };
   const HASH_KEYS = { blood_group: 'bg', product: 'product', facility: 'facility', donor_type: 'dt', channel: 'ch' };
 
-  const app = { meta: null, catalog: null, filters: null, route: null, page: null, pageState: {} };
+  const app = {
+    meta: null, catalog: null, filters: null, route: null, page: null, pageState: {},
+    params: {},                                   // extra hash parameters owned by the page (e.g. view)
+    filterHost: null, filterKeys: [], filterHints: null   // where a workspace page shows its filters
+  };
 
   // ------------------------------------------------------------------
   // URL <-> state
@@ -43,6 +47,7 @@
     if (f.from !== app.meta.date_range.min) p.set('from', f.from);
     if (f.to !== app.meta.date_range.max) p.set('to', f.to);
     Object.entries(HASH_KEYS).forEach(([k, short]) => { if (f[k].length) p.set(short, f[k].join('|')); });
+    Object.entries(app.params).forEach(([k, v]) => { if (v) p.set(k, v); });
     const qs = p.toString();
     const hash = '#/' + app.route + (qs ? '?' + qs : '');
     if (window.location.hash !== hash) history.replaceState(null, '', hash);
@@ -61,21 +66,17 @@
   // ------------------------------------------------------------------
   // Navigation
   // ------------------------------------------------------------------
-  const moreBtn = document.querySelector('[data-more]');
-  const moreMenu = document.getElementById('more-menu');
-  function setMore(open) { moreBtn.setAttribute('aria-expanded', String(open)); moreMenu.hidden = !open; }
-  moreBtn.addEventListener('click', e => { e.stopPropagation(); setMore(moreMenu.hidden); });
-  document.addEventListener('click', e => { if (!moreBtn.parentElement.contains(e.target)) setMore(false); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !moreMenu.hidden) { setMore(false); moreBtn.focus(); } });
-  moreMenu.addEventListener('click', () => setMore(false));
-
   function setActiveNav(route) {
     document.querySelectorAll('#tabs a[data-route]').forEach(a => {
       const on = a.dataset.route === route;
       a.classList.toggle('is-active', on);
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      // On narrow screens the section bar scrolls sideways: keep the current section in sight
+      if (on && a.parentElement.parentElement.scrollWidth > a.parentElement.parentElement.clientWidth) {
+        const list = a.parentElement.parentElement;
+        list.scrollLeft = a.offsetLeft - (list.clientWidth - a.offsetWidth) / 2;
+      }
     });
-    moreBtn.classList.toggle('is-active', ['forecast', 'inventory', 'about'].indexOf(route) > -1);
   }
 
   // ------------------------------------------------------------------
@@ -83,6 +84,14 @@
   // ------------------------------------------------------------------
   function renderFilterBar(opts) {
     const page = Pages[app.route];
+    // Workspace pages show the filters inside their control panel, for the view on screen
+    if (page.ownFilters) {
+      filtersEl.hidden = true; filtersEl.innerHTML = '';
+      if (!app.filterHost || !app.filterHost.isConnected || !app.filterKeys.length) return;
+      U.filterBar(app.filterHost, { filters: app.filters, meta: app.meta, keys: app.filterKeys, hints: app.filterHints, onChange: setFilters });
+      if (opts && opts.keepOpen) U.reopen(app.filterHost, opts.keepOpen);
+      return;
+    }
     filtersEl.hidden = !page.filters.length;
     if (!page.filters.length) { filtersEl.innerHTML = ''; return; }
     U.filterBar(filtersEl, {
@@ -99,10 +108,13 @@
     if (app.page) app.page.update({ filters: app.filters });
   }
 
-  function mount(route) {
+  function mount(route, params) {
+    if (app.page && app.page.destroy) { try { app.page.destroy(); } catch (e) { /* already gone */ } }
     window.UhaiCharts.destroyAll();
     U.closePopover();
     app.route = route;
+    app.params = {};
+    app.filterHost = null; app.filterKeys = []; app.filterHints = null;
     const page = Pages[route];
     app.pageState[route] = app.pageState[route] || {};
     setActiveNav(route);
@@ -117,6 +129,13 @@
       app.page = page.mount({
         el: view, meta: app.meta, catalog: app.catalog, filters: app.filters, service: UhaiData,
         state: app.pageState[route], locations: () => UhaiData.locations(),
+        params: params || new URLSearchParams(),
+        setParam: (k, v) => { app.params[k] = v; writeHash(); },
+        renderFilters: (host, keys, hints) => {
+          app.filterHost = host; app.filterKeys = keys || []; app.filterHints = hints || null;
+          if (host) host.innerHTML = '';
+          renderFilterBar();
+        },
         onResetFilters: () => setFilters(U.defaultFilters(app.meta))
       });
       U.countUpCards(view);
@@ -131,7 +150,7 @@
     const hasFilters = [...params.keys()].length > 0;
     if (route !== app.route) {
       if (hasFilters) app.filters = filtersFromParams(params);
-      mount(route);
+      mount(route, params);
     } else if (hasFilters) {
       const f = filtersFromParams(params);
       if (JSON.stringify(f) !== JSON.stringify(app.filters)) setFilters(f);
@@ -148,7 +167,7 @@
       const { route, params } = parseHash();
       app.filters = filtersFromParams(params);
       window.addEventListener('hashchange', onHashChange);
-      mount(route);
+      mount(route, params);
     } catch (err) {
       console.error(err);
       view.innerHTML = U.state('error', `<b>The dashboard could not start.</b><br>${U.esc(err.message)}`,

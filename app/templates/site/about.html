@@ -1,6 +1,6 @@
 {% extends "site/base.html" %}
 {% from "site/_macros.html" import photo, tile, lightbox, arrow %}
-{% block description %}Who UHAI Life Sciences is: a social enterprise in Eldoret, Kenya, strengthening access to, processing of and distribution of blood.{% endblock %}
+{% block description %}Who UHAI Life Sciences is: a social enterprise from Eldoret, Kenya, strengthening the three blood supply chain pillars: access, processing and distribution.{% endblock %}
 
 {% block content %}
 
@@ -9,9 +9,9 @@
         <div>
             <p class="eyebrow">About UHAI</p>
             <h1 class="h1">Uhai is Swahili for life. Our donors say it as <em>“Uhai, I saved a life.”</em></h1>
-            <p class="lead">UHAI Life Sciences was founded in {{ c.FOUNDED }} in {{ c.LOCATION }}. We work with the
-                Eldoret blood bank to make the blood supply chain more reliable, so that patients in critical
-                or chronic need of a transfusion receive safe blood promptly and fairly.</p>
+            <p class="lead">UHAI Life Sciences was founded in {{ c.FOUNDED }} in {{ c.LOCATION }}. We work with blood
+                banks, hospitals and universities to make the blood supply chain more reliable, so that patients in
+                critical or chronic need of a transfusion receive safe blood promptly and fairly.</p>
         </div>
         <figure class="page-hero__media">
             {{ photo(c, 'team-group', '(max-width: 900px) 100vw, 45vw', eager=True) }}
@@ -39,7 +39,8 @@
             <p class="eyebrow">How we work</p>
             <h2 class="h2">About {{ c.COMMUNITY_SIZE }} health workers and students run our drives.</h2>
             <div class="prose">
-                <p>UHAI runs blood drives with the Eldoret blood bank, both at the bank itself and at outdoor sites. We turn drives into
+                <p>UHAI runs blood drives with blood banks, both at the bank itself and at outdoor sites. We started in Eldoret
+                    and are expanding with universities in Nairobi and Rwanda. We turn drives into
                     community events, and invite businesses in healthcare and allied industries, such as insurance, banking
                     and sports, to take part.</p>
                 <p>Behind the drives sits a community of about {{ c.COMMUNITY_SIZE }} health professionals and students. They mobilise donors,

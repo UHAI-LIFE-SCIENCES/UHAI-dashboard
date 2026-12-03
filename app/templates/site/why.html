@@ -1,5 +1,5 @@
 {% extends "site/base.html" %}
-{% from "site/_macros.html" import photo, arrow %}
+{% from "site/_macros.html" import photo, arrow, impact_visual %}
 {% block description %}Why UHAI's work matters: the blood supply problem in Kenya and how UHAI addresses it.{% endblock %}
 
 {% set challenges = {
@@ -45,7 +45,7 @@
     <div class="wrap">
         <div class="section-head reveal">
             <p class="eyebrow">Problem to solution</p>
-            <h2 class="h2">The problems, and what UHAI does about each</h2>
+            <h2 class="h2">{{ c.PILLARS_TITLE }}: the problem in each, and what UHAI does about it</h2>
         </div>
         <ol class="flow">
             {% for p in c.PILLARS %}
@@ -54,7 +54,7 @@
                 <h3 class="flow__pillar"><span>0{{ loop.index }}</span>{{ p.title }}</h3>
                 <div class="flow__step flow__step--problem">
                     <p class="flow__kicker">The challenge</p>
-                    <p class="flow__title">{{ ch[0] }}</p>
+                    <p class="flow__title">{{ p.problem }}</p>
                     <p>{{ ch[1] }}</p>
                 </div>
                 <div class="flow__step flow__step--approach">
@@ -95,22 +95,24 @@
             <p class="eyebrow">Early results</p>
             <h2 class="h2">What UHAI reports so far</h2>
         </div>
-        <dl class="impact impact--3">
+        <ul class="impact-cards impact-cards--3">
             {% for item in c.IMPACT[2:] %}
-            <div class="impact__item reveal">
-                <dt><span class="impact__value" data-count>{{ item.value }}</span> <span class="impact__label">{{ item.label }}</span></dt>
-                <dd>{{ item.context }}</dd>
-            </div>
+            <li class="impact-card impact-card--{{ item.key }} reveal">
+                <div class="impact-card__visual">{{ impact_visual(item) }}</div>
+                <p class="impact-card__value" data-count>{{ item.value }}</p>
+                <p class="impact-card__label">{{ item.label }}</p>
+                <p class="impact-card__context">{{ item.context }}</p>
+            </li>
             {% endfor %}
-        </dl>
+        </ul>
     </div>
 </section>
 
 <section class="cta">
     <div class="wrap cta__inner reveal">
         <div>
-            <h2 class="cta__title">Work with us on blood supply in Eldoret.</h2>
-            <p>Staff of RBTC Eldoret and UHAI use the dashboard. Everyone else, write to us.</p>
+            <h2 class="cta__title">Work with us on a stronger blood supply.</h2>
+            <p>Blood bank staff and UHAI use the dashboard. Everyone else, write to us.</p>
         </div>
         <div class="cta__actions">
             <a class="btn btn--light btn--lg" href="{{ url_for('dashboard_page') }}">Go to Dashboard</a>
