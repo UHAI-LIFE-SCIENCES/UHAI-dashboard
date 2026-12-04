@@ -1,29 +1,26 @@
 {% extends "site/base.html" %}
-{% from "site/_macros.html" import photo, tile, lightbox, arrow, step_art %}
+{% from "site/_macros.html" import photo, tile, lightbox, arrow, impact_visual %}
 
 {% block content %}
 
-<!-- HERO -->
-<section class="hero">
-    <div class="wrap hero__grid">
-        <div class="hero__text">
-            <p class="eyebrow">{{ c.TAGLINE }}</p>
-            <h1 class="hero__title" data-split>Kenya needs 500,000 pints of blood a year. We help Eldoret collect more of it.</h1>
-            <p class="hero__lead hero__rise">UHAI Life Sciences is a social enterprise in Eldoret, founded in {{ c.FOUNDED }}.
-                We run blood drives with the Eldoret Regional Blood Transfusion Centre, at the centre and at colleges
-                and community venues, and we use a forecasting model to plan how much each drive will collect.</p>
-            <div class="hero__actions hero__rise">
-                <a class="btn btn--primary btn--lg" href="{{ url_for('site_about') }}" data-magnetic>Learn About UHAI</a>
-                <a class="btn btn--outline btn--lg" href="{{ url_for('dashboard_page') }}" data-magnetic>Go to Dashboard</a>
-            </div>
+<!-- HERO: full-screen photo (HERO_PHOTO in app/site_content.py) -->
+<section class="hero" aria-labelledby="hero-title">
+    <div class="hero__bg" aria-hidden="true">{{ photo(c, c.HERO_PHOTO, '100vw', eager=True) }}</div>
+    <div class="wrap hero__inner">
+        <h1 class="hero__title" id="hero-title" data-split>Safe blood for every patient who <em>needs&nbsp;it.</em></h1>
+        <p class="hero__lead hero__rise">Uhai is Swahili for life. We strengthen the blood supply chain, from the donor's vein
+            to the patient's, through three pillars: access, processing and distribution.</p>
+        <div class="hero__actions hero__rise">
+            <a class="btn btn--primary btn--lg" href="{{ url_for('site_about') }}" data-magnetic>Discover UHAI {{ arrow() }}</a>
+            <a class="btn btn--ghost-light btn--lg" href="#next-drive" data-magnetic>Give blood at a drive</a>
         </div>
-        <figure class="hero__media">
-            <div class="hero__frame" data-parallax>{{ photo(c, 'donor-chair', '(max-width: 900px) 90vw, 40vw', eager=True) }}</div>
-            <figcaption>{{ c.PHOTOS['donor-chair'].caption }}</figcaption>
-        </figure>
-    </div>
-    <div class="pulse" aria-hidden="true" data-pulse>
-        <svg viewBox="0 0 1200 64" preserveAspectRatio="none"><path class="pulse__base"/><path class="pulse__trace" pathLength="100"/></svg>
+        <dl class="hero__stats hero__rise">
+            {% for item in c.IMPACT[:2] %}
+            <div><dt>{{ item.label }}</dt><dd>{{ item.value }}</dd></div>
+            {% endfor %}
+            <div><dt>supply-chain pillars</dt><dd>3</dd></div>
+            <div><dt>founded</dt><dd>{{ c.FOUNDED }}</dd></div>
+        </dl>
     </div>
 </section>
 
@@ -37,73 +34,64 @@
 </section>
 
 <!-- THE CHALLENGE -->
-<section class="section section--tint" aria-labelledby="challenge-title">
-    <div class="wrap split">
-        <div class="reveal">
-            <p class="eyebrow">The challenge</p>
-            <h2 class="h2" id="challenge-title">Kenya collects less than a third of the blood it needs.</h2>
-            <p class="lead">Patients with cancer, blood disorders, trauma injuries or upcoming surgery depend on
-                transfusions. When blood is short, their treatment is delayed, hospital stays get longer and
-                lives are put at risk.</p>
-            <a class="text-link" href="{{ url_for('site_why') }}">Why this problem persists {{ arrow() }}</a>
-        </div>
-        <div class="gap-figure reveal" role="img"
-             aria-label="Annual blood collection: about {{ '{:,}'.format(c.NATIONAL_DONATED_PINTS) }} pints donated against a national target of {{ '{:,}'.format(c.NATIONAL_TARGET_PINTS) }}.">
-            <div class="gap-figure__row">
-                <span class="gap-figure__num">{{ '{:,}'.format(c.NATIONAL_DONATED_PINTS) }}</span>
-                <span class="gap-figure__label">pints donated each year</span>
+<section class="section" aria-labelledby="challenge-title">
+    <div class="wrap">
+        <p class="eyebrow reveal">The challenge</p>
+        <h2 class="display reveal" id="challenge-title">Kenya collects <em>less than a third</em> of the blood it needs.</h2>
+        <div class="split split--top">
+            <div class="reveal">
+                <p class="lead">Patients with cancer, blood disorders, trauma injuries or upcoming surgery depend on
+                    transfusions. When blood is short, their treatment is delayed, hospital stays get longer and
+                    lives are put at risk.</p>
+                <a class="text-link" href="{{ url_for('site_why') }}">Why this problem persists {{ arrow() }}</a>
             </div>
-            <div class="gap-bar" aria-hidden="true">
-                <span class="gap-bar__fill" style="--share: {{ (100 * c.NATIONAL_DONATED_PINTS / c.NATIONAL_TARGET_PINTS) | round(1) }}%"></span>
+            <div class="gap-figure reveal" role="img"
+                 aria-label="Annual blood collection: about {{ '{:,}'.format(c.NATIONAL_DONATED_PINTS) }} pints donated against a national target of {{ '{:,}'.format(c.NATIONAL_TARGET_PINTS) }}.">
+                <div class="gap-figure__row">
+                    <span class="gap-figure__num">{{ '{:,}'.format(c.NATIONAL_DONATED_PINTS) }}</span>
+                    <span class="gap-figure__label">pints donated each year</span>
+                </div>
+                <div class="gap-bar" aria-hidden="true">
+                    <span class="gap-bar__fill" style="--share: {{ (100 * c.NATIONAL_DONATED_PINTS / c.NATIONAL_TARGET_PINTS) | round(1) }}%"></span>
+                </div>
+                <div class="gap-figure__scale" aria-hidden="true"><span>0</span><span>Target: {{ '{:,}'.format(c.NATIONAL_TARGET_PINTS) }} pints</span></div>
             </div>
-            <div class="gap-figure__scale" aria-hidden="true"><span>0</span><span>Target: {{ '{:,}'.format(c.NATIONAL_TARGET_PINTS) }} pints</span></div>
         </div>
     </div>
 </section>
 
-<!-- WHAT UHAI DOES -->
-<section class="section" aria-labelledby="does-title">
+<!-- THE THREE BLOOD SUPPLY CHAIN PILLARS -->
+<section class="section section--dark" aria-labelledby="pillars-title">
     <div class="wrap">
-        <div class="section-head reveal">
-            <p class="eyebrow">What UHAI does</p>
-            <h2 class="h2" id="does-title">Three parts of the blood supply chain we work on</h2>
-            <p class="lead">Our work with the Eldoret blood bank covers finding donors, keeping blood at the right
-                temperature, and keeping one record of the blood available for hospitals.</p>
-        </div>
-        <div class="steps reveal" data-steps>
-            <div class="steps__tabs" role="tablist" aria-label="What UHAI does">
-                {% for p in c.PILLARS %}
-                <button type="button" class="steps__tab" role="tab" id="step-tab-{{ p.key }}"
-                        aria-controls="step-panel-{{ p.key }}" aria-selected="{{ 'true' if loop.first else 'false' }}"
-                        tabindex="{{ '0' if loop.first else '-1' }}">
-                    <span class="steps__num">0{{ loop.index }}</span>
-                    <span class="steps__label">{{ p.title }}</span>
-                </button>
-                {% endfor %}
+        <div class="section-head section-head--row reveal">
+            <div>
+                <p class="eyebrow">What UHAI does</p>
+                <h2 class="display display--light" id="pillars-title">{{ c.PILLARS_TITLE }}</h2>
             </div>
+            <a class="btn btn--ghost-light" href="{{ url_for('site_why') }}">Problem to solution {{ arrow() }}</a>
+        </div>
+        <ol class="pillars">
             {% for p in c.PILLARS %}
-            <div class="steps__panel" role="tabpanel" id="step-panel-{{ p.key }}" aria-labelledby="step-tab-{{ p.key }}"
-                 tabindex="0" {% if not loop.first %}hidden{% endif %}>
-                <div class="steps__text">
-                    <h3 class="steps__title"><span>0{{ loop.index }}</span> {{ p.title }}</h3>
-                    <p class="steps__summary">{{ p.summary }}</p>
-                    <ul class="ticks">{% for a in p.activities %}<li>{{ a }}</li>{% endfor %}</ul>
-                    <p class="steps__outcome"><b>Outcome:</b> {{ p.outcome }}</p>
-                </div>
-                <div class="steps__art" aria-hidden="true">{{ step_art(p.key) }}</div>
-            </div>
+            <li class="pillar reveal">
+                <span class="pillar__num">0{{ loop.index }}</span>
+                <h3 class="pillar__title">{{ p.title }}</h3>
+                <p class="pillar__summary">{{ p.summary }}</p>
+                <p class="pillar__problem"><span>The problem</span>{{ p.problem }}</p>
+                <ul class="ticks ticks--light">{% for a in p.activities %}<li>{{ a }}</li>{% endfor %}</ul>
+                <p class="pillar__outcome"><span>Outcome</span>{{ p.outcome }}</p>
+            </li>
             {% endfor %}
-        </div>
+        </ol>
     </div>
 </section>
 
 <!-- WORK IN ACTION -->
-<section class="section section--tint" aria-labelledby="work-title">
+<section class="section" aria-labelledby="work-title">
     <div class="wrap">
         <div class="section-head section-head--row reveal">
             <div>
                 <p class="eyebrow">Our work in action</p>
-                <h2 class="h2" id="work-title">Blood drives run with students, health workers and communities.</h2>
+                <h2 class="display" id="work-title">Blood drives run with students, health workers and <em>communities.</em></h2>
             </div>
             <button type="button" class="btn btn--outline" data-lightbox-open="0">View all photos</button>
         </div>
@@ -115,21 +103,39 @@
     </div>
 </section>
 
-<!-- IMPACT -->
-<section class="section" aria-labelledby="impact-title">
+<!-- IMPACT, with a picture for each figure -->
+<section class="section section--tint" aria-labelledby="impact-title">
     <div class="wrap">
         <div class="section-head reveal">
             <p class="eyebrow">Our impact</p>
-            <h2 class="h2" id="impact-title">What UHAI reports so far</h2>
+            <h2 class="display" id="impact-title">What UHAI reports so far</h2>
+            <p class="lead">Figures reported by UHAI from its own records.</p>
         </div>
-        <dl class="impact">
+        <ul class="impact-cards">
             {% for item in c.IMPACT %}
-            <div class="impact__item reveal">
-                <dt><span class="impact__value" data-count>{{ item.value }}</span> <span class="impact__label">{{ item.label }}</span></dt>
-                <dd>{{ item.context }}</dd>
-            </div>
+            <li class="impact-card impact-card--{{ item.key }} reveal">
+                <div class="impact-card__visual">{{ impact_visual(item) }}</div>
+                <p class="impact-card__value" data-count>{{ item.value }}</p>
+                <p class="impact-card__label">{{ item.label }}</p>
+                <p class="impact-card__context">{{ item.context }}</p>
+            </li>
             {% endfor %}
-        </dl>
+        </ul>
+    </div>
+</section>
+
+<!-- WHERE WE'RE HEADING -->
+<section class="section" aria-labelledby="heading-title">
+    <div class="wrap">
+        <div class="section-head reveal">
+            <p class="eyebrow">Where we're heading</p>
+            <h2 class="display" id="heading-title">{{ c.HEADING.title }}</h2>
+        </div>
+        <ol class="heading-list">
+            {% for label, text in c.HEADING.goals %}
+            <li class="reveal"><span class="heading-list__label">{{ label }}</span><span class="heading-list__text">{{ text }}</span></li>
+            {% endfor %}
+        </ol>
     </div>
 </section>
 
@@ -138,8 +144,8 @@
     <div class="wrap">
         <div class="section-head reveal">
             <p class="eyebrow">Next Blood Drive</p>
-            <h2 class="h2" id="drive-title">Give blood at an upcoming drive</h2>
-            <p class="lead">Staff from the Eldoret blood bank screen every donor on site before they give blood.</p>
+            <h2 class="display" id="drive-title">Give blood at an upcoming drive</h2>
+            <p class="lead">Blood bank staff screen every donor on site before they give blood.</p>
         </div>
         {% if drives %}
         <ul class="drives">
@@ -174,12 +180,13 @@
         <h2 class="h3" id="explore-title">Explore UHAI</h2>
         <ul class="explore">
             {% for endpoint, title, text in [
-                ('site_about', 'About UHAI', 'Our story, mission, milestones and the people behind the work.'),
-                ('site_why', 'Why UHAI', 'The problem, our approach, and the change we are working towards.'),
+                ('site_about', 'About UHAI', 'Our story, purpose, milestones and the people behind the work.'),
+                ('site_why', 'Why UHAI', 'The problem, the three pillars, and the change we are working towards.'),
                 ('site_faqs', 'FAQs', 'Blood drives, our technology, partnerships and how to get involved.'),
                 ('site_contact', 'Contact', 'Partner with us, host a drive, volunteer or ask a question.'),
             ] %}
             <li class="reveal"><a class="explore__card" href="{{ url_for(endpoint) }}">
+                <span class="explore__num">0{{ loop.index }}</span>
                 <span class="explore__title">{{ title }} {{ arrow() }}</span>
                 <span class="explore__text">{{ text }}</span>
             </a></li>
@@ -193,8 +200,8 @@
     <div class="wrap preview reveal">
         <div class="preview__text">
             <p class="eyebrow cta__eyebrow">RBTC Eldoret · July 2025 to June 2026</p>
-            <h2 class="cta__title" id="collect-title">Whole blood collected at the Eldoret blood bank, month by month</h2>
-            <p>From the centre's monthly reports. Staff of the centre and UHAI see sourcing, processing,
+            <h2 class="cta__title" id="collect-title">Whole blood collected at a partner blood bank, month by month</h2>
+            <p>From the Eldoret centre's monthly reports. Blood bank staff and UHAI follow access, processing,
                 distribution and transfusions in the dashboard.</p>
             <div class="cta__actions">
                 <a class="btn btn--light btn--lg" href="{{ url_for('dashboard_page') }}" data-magnetic>Go to dashboard {{ arrow() }}</a>

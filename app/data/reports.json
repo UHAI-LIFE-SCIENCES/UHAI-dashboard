@@ -1,0 +1,1223 @@
+{
+ "built": "2026-12-03",
+ "source": "Patient Transfusion Data Refined 12112026.csv",
+ "products": [
+  {
+   "key": "prbc",
+   "label": "Packed red cells"
+  },
+  {
+   "key": "platelets",
+   "label": "Platelets"
+  },
+  {
+   "key": "apheresis",
+   "label": "Apheresis platelets"
+  },
+  {
+   "key": "ffp",
+   "label": "Fresh frozen plasma"
+  },
+  {
+   "key": "cryo",
+   "label": "Cryoprecipitate"
+  },
+  {
+   "key": "whole",
+   "label": "Whole blood"
+  }
+ ],
+ "blood_bank": {
+  "title": "Eldoret Regional Blood Transfusion Centre (ERBTC), monthly report",
+  "rows": [
+   {
+    "month": "2026-01",
+    "product": "prbc",
+    "voluntary": 35,
+    "replacement": 1733,
+    "requested": 2016,
+    "supplied": 1778,
+    "discarded": 23,
+    "deficit": 238
+   },
+   {
+    "month": "2026-01",
+    "product": "platelets",
+    "voluntary": 10,
+    "replacement": 1250,
+    "requested": 1600,
+    "supplied": 1260,
+    "discarded": 34,
+    "deficit": 340
+   },
+   {
+    "month": "2026-01",
+    "product": "apheresis",
+    "voluntary": 0,
+    "replacement": 57,
+    "requested": 57,
+    "supplied": 57,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-01",
+    "product": "ffp",
+    "voluntary": 0,
+    "replacement": 1300,
+    "requested": 1300,
+    "supplied": 1300,
+    "discarded": 20,
+    "deficit": 0
+   },
+   {
+    "month": "2026-01",
+    "product": "cryo",
+    "voluntary": 0,
+    "replacement": 0,
+    "requested": 0,
+    "supplied": 0,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-01",
+    "product": "whole",
+    "voluntary": 5,
+    "replacement": 65,
+    "requested": 100,
+    "supplied": 70,
+    "discarded": 0,
+    "deficit": 30
+   },
+   {
+    "month": "2026-02",
+    "product": "prbc",
+    "voluntary": 82,
+    "replacement": 1708,
+    "requested": 1800,
+    "supplied": 1786,
+    "discarded": 30,
+    "deficit": 14
+   },
+   {
+    "month": "2026-02",
+    "product": "platelets",
+    "voluntary": 6,
+    "replacement": 1547,
+    "requested": 1698,
+    "supplied": 1553,
+    "discarded": 30,
+    "deficit": 145
+   },
+   {
+    "month": "2026-02",
+    "product": "apheresis",
+    "voluntary": 0,
+    "replacement": 24,
+    "requested": 24,
+    "supplied": 24,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-02",
+    "product": "ffp",
+    "voluntary": 0,
+    "replacement": 1609,
+    "requested": 1609,
+    "supplied": 1609,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-02",
+    "product": "cryo",
+    "voluntary": 0,
+    "replacement": 0,
+    "requested": 0,
+    "supplied": 0,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-02",
+    "product": "whole",
+    "voluntary": 0,
+    "replacement": 60,
+    "requested": 67,
+    "supplied": 58,
+    "discarded": 2,
+    "deficit": 9
+   },
+   {
+    "month": "2026-03",
+    "product": "prbc",
+    "voluntary": 0,
+    "replacement": 1791,
+    "requested": 1950,
+    "supplied": 1791,
+    "discarded": 18,
+    "deficit": 159
+   },
+   {
+    "month": "2026-03",
+    "product": "platelets",
+    "voluntary": 0,
+    "replacement": 1513,
+    "requested": 1698,
+    "supplied": 1513,
+    "discarded": 12,
+    "deficit": 185
+   },
+   {
+    "month": "2026-03",
+    "product": "apheresis",
+    "voluntary": 0,
+    "replacement": 15,
+    "requested": 15,
+    "supplied": 15,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-03",
+    "product": "ffp",
+    "voluntary": 0,
+    "replacement": 1298,
+    "requested": 1298,
+    "supplied": 1298,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-03",
+    "product": "cryo",
+    "voluntary": 0,
+    "replacement": 0,
+    "requested": 0,
+    "supplied": 0,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-03",
+    "product": "whole",
+    "voluntary": 0,
+    "replacement": 54,
+    "requested": 54,
+    "supplied": 54,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-04",
+    "product": "prbc",
+    "voluntary": 32,
+    "replacement": 1871,
+    "requested": 2007,
+    "supplied": 1903,
+    "discarded": 30,
+    "deficit": 104
+   },
+   {
+    "month": "2026-04",
+    "product": "platelets",
+    "voluntary": 10,
+    "replacement": 1790,
+    "requested": 1811,
+    "supplied": 1800,
+    "discarded": 32,
+    "deficit": 11
+   },
+   {
+    "month": "2026-04",
+    "product": "apheresis",
+    "voluntary": 0,
+    "replacement": 25,
+    "requested": 25,
+    "supplied": 25,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-04",
+    "product": "ffp",
+    "voluntary": 0,
+    "replacement": 1553,
+    "requested": 1553,
+    "supplied": 1553,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-04",
+    "product": "cryo",
+    "voluntary": 0,
+    "replacement": 0,
+    "requested": 0,
+    "supplied": 0,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-04",
+    "product": "whole",
+    "voluntary": 20,
+    "replacement": 34,
+    "requested": 54,
+    "supplied": 54,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-05",
+    "product": "prbc",
+    "voluntary": 49,
+    "replacement": 1953,
+    "requested": 2200,
+    "supplied": 1998,
+    "discarded": 30,
+    "deficit": 202
+   },
+   {
+    "month": "2026-05",
+    "product": "platelets",
+    "voluntary": 15,
+    "replacement": 1797,
+    "requested": 1900,
+    "supplied": 1812,
+    "discarded": 27,
+    "deficit": 88
+   },
+   {
+    "month": "2026-05",
+    "product": "apheresis",
+    "voluntary": 0,
+    "replacement": 22,
+    "requested": 22,
+    "supplied": 22,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-05",
+    "product": "ffp",
+    "voluntary": 10,
+    "replacement": 1987,
+    "requested": 1997,
+    "supplied": 1997,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-05",
+    "product": "cryo",
+    "voluntary": 0,
+    "replacement": 0,
+    "requested": 0,
+    "supplied": 0,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-05",
+    "product": "whole",
+    "voluntary": 0,
+    "replacement": 10,
+    "requested": 10,
+    "supplied": 10,
+    "discarded": 3,
+    "deficit": 0
+   },
+   {
+    "month": "2026-06",
+    "product": "prbc",
+    "voluntary": 113,
+    "replacement": 1885,
+    "requested": 2200,
+    "supplied": 1998,
+    "discarded": 14,
+    "deficit": 202
+   },
+   {
+    "month": "2026-06",
+    "product": "platelets",
+    "voluntary": 5,
+    "replacement": 1807,
+    "requested": 1900,
+    "supplied": 1812,
+    "discarded": 10,
+    "deficit": 88
+   },
+   {
+    "month": "2026-06",
+    "product": "apheresis",
+    "voluntary": 0,
+    "replacement": 22,
+    "requested": 22,
+    "supplied": 22,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-06",
+    "product": "ffp",
+    "voluntary": 0,
+    "replacement": 1997,
+    "requested": 1997,
+    "supplied": 1997,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-06",
+    "product": "cryo",
+    "voluntary": 0,
+    "replacement": 0,
+    "requested": 0,
+    "supplied": 0,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-06",
+    "product": "whole",
+    "voluntary": 0,
+    "replacement": 3,
+    "requested": 3,
+    "supplied": 3,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-07",
+    "product": "prbc",
+    "voluntary": 0,
+    "replacement": 2060,
+    "requested": 2100,
+    "supplied": 2030,
+    "discarded": 20,
+    "deficit": 70
+   },
+   {
+    "month": "2026-07",
+    "product": "platelets",
+    "voluntary": 0,
+    "replacement": 1910,
+    "requested": 1950,
+    "supplied": 1890,
+    "discarded": 40,
+    "deficit": 60
+   },
+   {
+    "month": "2026-07",
+    "product": "apheresis",
+    "voluntary": 0,
+    "replacement": 54,
+    "requested": 54,
+    "supplied": 54,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-07",
+    "product": "ffp",
+    "voluntary": 0,
+    "replacement": 1400,
+    "requested": 1400,
+    "supplied": 1400,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-07",
+    "product": "cryo",
+    "voluntary": 0,
+    "replacement": 0,
+    "requested": 0,
+    "supplied": 0,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-07",
+    "product": "whole",
+    "voluntary": 0,
+    "replacement": 2,
+    "requested": 2,
+    "supplied": 2,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-08",
+    "product": "prbc",
+    "voluntary": 20,
+    "replacement": 1989,
+    "requested": 2200,
+    "supplied": 2019,
+    "discarded": 40,
+    "deficit": 181
+   },
+   {
+    "month": "2026-08",
+    "product": "platelets",
+    "voluntary": 0,
+    "replacement": null,
+    "requested": 1900,
+    "supplied": 1862,
+    "discarded": 10,
+    "deficit": 38
+   },
+   {
+    "month": "2026-08",
+    "product": "apheresis",
+    "voluntary": 0,
+    "replacement": 57,
+    "requested": 57,
+    "supplied": 57,
+    "discarded": 10,
+    "deficit": 0
+   },
+   {
+    "month": "2026-08",
+    "product": "ffp",
+    "voluntary": 0,
+    "replacement": 1997,
+    "requested": 1997,
+    "supplied": 1997,
+    "discarded": 15,
+    "deficit": 0
+   },
+   {
+    "month": "2026-08",
+    "product": "cryo",
+    "voluntary": 0,
+    "replacement": 0,
+    "requested": 0,
+    "supplied": 0,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-08",
+    "product": "whole",
+    "voluntary": 0,
+    "replacement": 0,
+    "requested": 0,
+    "supplied": 0,
+    "discarded": 0,
+    "deficit": 0
+   }
+  ],
+  "notes": [
+   "Blood bank report: platelets, replacement, August was reported as 18,629, about 10 times the usual 1,790. It is left out as a likely typing error until it is confirmed."
+  ]
+ },
+ "mtrh": {
+  "title": "Moi Teaching and Referral Hospital (MTRH) Blood Transfusion Unit, monthly report",
+  "rows": [
+   {
+    "month": "2026-01",
+    "product": "prbc",
+    "requested": 1150,
+    "supplied": 1136,
+    "discarded": 7,
+    "deficit": 14
+   },
+   {
+    "month": "2026-01",
+    "product": "platelets",
+    "requested": 720,
+    "supplied": 706,
+    "discarded": 5,
+    "deficit": 14
+   },
+   {
+    "month": "2026-01",
+    "product": "apheresis",
+    "requested": 10,
+    "supplied": 10,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-01",
+    "product": "ffp",
+    "requested": 10,
+    "supplied": 5,
+    "discarded": 0,
+    "deficit": 5
+   },
+   {
+    "month": "2026-01",
+    "product": "cryo",
+    "requested": 0,
+    "supplied": 0,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-01",
+    "product": "whole",
+    "requested": 8,
+    "supplied": 4,
+    "discarded": 0,
+    "deficit": 4
+   },
+   {
+    "month": "2026-02",
+    "product": "prbc",
+    "requested": 2000,
+    "supplied": 1186,
+    "discarded": 4,
+    "deficit": 814
+   },
+   {
+    "month": "2026-02",
+    "product": "platelets",
+    "requested": 680,
+    "supplied": 675,
+    "discarded": 7,
+    "deficit": 5
+   },
+   {
+    "month": "2026-02",
+    "product": "apheresis",
+    "requested": 10,
+    "supplied": 10,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-02",
+    "product": "ffp",
+    "requested": 15,
+    "supplied": 8,
+    "discarded": 0,
+    "deficit": 7
+   },
+   {
+    "month": "2026-02",
+    "product": "cryo",
+    "requested": 0,
+    "supplied": 0,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-02",
+    "product": "whole",
+    "requested": 5,
+    "supplied": 2,
+    "discarded": 0,
+    "deficit": 3
+   },
+   {
+    "month": "2026-03",
+    "product": "prbc",
+    "requested": 1337,
+    "supplied": 1157,
+    "discarded": 10,
+    "deficit": 180
+   },
+   {
+    "month": "2026-03",
+    "product": "platelets",
+    "requested": 900,
+    "supplied": 755,
+    "discarded": 0,
+    "deficit": 145
+   },
+   {
+    "month": "2026-03",
+    "product": "apheresis",
+    "requested": 10,
+    "supplied": 10,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-03",
+    "product": "ffp",
+    "requested": 30,
+    "supplied": 30,
+    "discarded": 3,
+    "deficit": 0
+   },
+   {
+    "month": "2026-03",
+    "product": "cryo",
+    "requested": 0,
+    "supplied": 0,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-03",
+    "product": "whole",
+    "requested": 10,
+    "supplied": 10,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-04",
+    "product": "prbc",
+    "requested": 1200,
+    "supplied": 1183,
+    "discarded": 24,
+    "deficit": 17
+   },
+   {
+    "month": "2026-04",
+    "product": "platelets",
+    "requested": 720,
+    "supplied": 705,
+    "discarded": 20,
+    "deficit": 15
+   },
+   {
+    "month": "2026-04",
+    "product": "apheresis",
+    "requested": 5,
+    "supplied": 4,
+    "discarded": 0,
+    "deficit": 1
+   },
+   {
+    "month": "2026-04",
+    "product": "ffp",
+    "requested": 10,
+    "supplied": 5,
+    "discarded": 0,
+    "deficit": 5
+   },
+   {
+    "month": "2026-04",
+    "product": "cryo",
+    "requested": 0,
+    "supplied": 0,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-04",
+    "product": "whole",
+    "requested": 4,
+    "supplied": 4,
+    "discarded": 2,
+    "deficit": 0
+   },
+   {
+    "month": "2026-05",
+    "product": "prbc",
+    "requested": 1240,
+    "supplied": 1230,
+    "discarded": 35,
+    "deficit": 10
+   },
+   {
+    "month": "2026-05",
+    "product": "platelets",
+    "requested": 510,
+    "supplied": 500,
+    "discarded": 10,
+    "deficit": 10
+   },
+   {
+    "month": "2026-05",
+    "product": "apheresis",
+    "requested": 10,
+    "supplied": 5,
+    "discarded": 0,
+    "deficit": 5
+   },
+   {
+    "month": "2026-05",
+    "product": "ffp",
+    "requested": 5,
+    "supplied": 3,
+    "discarded": 0,
+    "deficit": 2
+   },
+   {
+    "month": "2026-05",
+    "product": "cryo",
+    "requested": 0,
+    "supplied": 0,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-05",
+    "product": "whole",
+    "requested": 2,
+    "supplied": 2,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-06",
+    "product": "prbc",
+    "requested": 1390,
+    "supplied": 1382,
+    "discarded": 13,
+    "deficit": 8
+   },
+   {
+    "month": "2026-06",
+    "product": "platelets",
+    "requested": 500,
+    "supplied": 485,
+    "discarded": 12,
+    "deficit": 15
+   },
+   {
+    "month": "2026-06",
+    "product": "apheresis",
+    "requested": 7,
+    "supplied": 7,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-06",
+    "product": "ffp",
+    "requested": 15,
+    "supplied": 15,
+    "discarded": 9,
+    "deficit": 0
+   },
+   {
+    "month": "2026-06",
+    "product": "cryo",
+    "requested": 0,
+    "supplied": 0,
+    "discarded": null,
+    "deficit": 0
+   },
+   {
+    "month": "2026-06",
+    "product": "whole",
+    "requested": 2,
+    "supplied": 2,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-07",
+    "product": "prbc",
+    "requested": 1175,
+    "supplied": 1161,
+    "discarded": 30,
+    "deficit": 14
+   },
+   {
+    "month": "2026-07",
+    "product": "platelets",
+    "requested": 520,
+    "supplied": 509,
+    "discarded": 12,
+    "deficit": 11
+   },
+   {
+    "month": "2026-07",
+    "product": "apheresis",
+    "requested": 5,
+    "supplied": 2,
+    "discarded": 0,
+    "deficit": 3
+   },
+   {
+    "month": "2026-07",
+    "product": "ffp",
+    "requested": 5,
+    "supplied": 5,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-07",
+    "product": "cryo",
+    "requested": 0,
+    "supplied": 0,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-07",
+    "product": "whole",
+    "requested": 6,
+    "supplied": 4,
+    "discarded": 0,
+    "deficit": 2
+   },
+   {
+    "month": "2026-08",
+    "product": "prbc",
+    "requested": 1400,
+    "supplied": 1390,
+    "discarded": 31,
+    "deficit": 10
+   },
+   {
+    "month": "2026-08",
+    "product": "platelets",
+    "requested": 600,
+    "supplied": 592,
+    "discarded": 10,
+    "deficit": 8
+   },
+   {
+    "month": "2026-08",
+    "product": "apheresis",
+    "requested": 5,
+    "supplied": 5,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-08",
+    "product": "ffp",
+    "requested": 10,
+    "supplied": 10,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-08",
+    "product": "cryo",
+    "requested": 0,
+    "supplied": 0,
+    "discarded": 0,
+    "deficit": 0
+   },
+   {
+    "month": "2026-08",
+    "product": "whole",
+    "requested": 6,
+    "supplied": 5,
+    "discarded": 0,
+    "deficit": 1
+   }
+  ],
+  "notes": [
+   "MTRH report: April was reported 2 times; the last report entered is used."
+  ]
+ },
+ "patients": {
+  "patients": 96,
+  "orders": 220,
+  "first_month": "2026-02",
+  "last_month": "2026-09",
+  "sex": [
+   {
+    "label": "Male",
+    "count": 51
+   },
+   {
+    "label": "Female",
+    "count": 45
+   }
+  ],
+  "blood_groups": [
+   {
+    "label": "O+",
+    "count": 56
+   },
+   {
+    "label": "A+",
+    "count": 22
+   },
+   {
+    "label": "B+",
+    "count": 9
+   },
+   {
+    "label": "O (Rh not recorded)",
+    "count": 5
+   },
+   {
+    "label": "Other",
+    "count": 4
+   }
+  ],
+  "diagnoses": [
+   {
+    "label": "ALL",
+    "count": 43
+   },
+   {
+    "label": "AML",
+    "count": 15
+   },
+   {
+    "label": "Non-Hodgkin Lymphoma",
+    "count": 12
+   },
+   {
+    "label": "Nephroblastoma",
+    "count": 12
+   },
+   {
+    "label": "Rhabdomyosarcoma",
+    "count": 5
+   },
+   {
+    "label": "Other",
+    "count": 9
+   }
+  ],
+  "indications": [
+   {
+    "label": "Anemia",
+    "count": 143
+   },
+   {
+    "label": "Thrombocytopenia",
+    "count": 75
+   },
+   {
+    "label": "Surgery",
+    "count": 5
+   },
+   {
+    "label": "Provider Preference",
+    "count": 3
+   },
+   {
+    "label": "Procedure",
+    "count": 1
+   },
+   {
+    "label": "Chemotherapy",
+    "count": 1
+   }
+  ],
+  "signs": [
+   {
+    "label": "Pallor",
+    "count": 61
+   },
+   {
+    "label": "Bleeding",
+    "count": 32
+   },
+   {
+    "label": "Easy Fatigability",
+    "count": 3
+   },
+   {
+    "label": "Dizziness",
+    "count": 2
+   },
+   {
+    "label": "Bruising",
+    "count": 1
+   }
+  ],
+  "receipt": {
+   "within24": 14,
+   "after24": 206,
+   "not_received": 0,
+   "median_days": 2,
+   "max_days": 18,
+   "with_days": 210
+  },
+  "wait": [
+   {
+    "label": "Same day",
+    "count": 3
+   },
+   {
+    "label": "1 day",
+    "count": 94
+   },
+   {
+    "label": "2 days",
+    "count": 56
+   },
+   {
+    "label": "3 days",
+    "count": 36
+   },
+   {
+    "label": "4–7 days",
+    "count": 18
+   },
+   {
+    "label": "8+ days",
+    "count": 3
+   }
+  ],
+  "hb_median": 7.2,
+  "complications": 0,
+  "by_product": [
+   {
+    "product": "prbc",
+    "orders": 140,
+    "unit": "ml",
+    "orders_with_amounts": 134,
+    "ordered": 34175,
+    "received": 31936,
+    "deficit": 3630,
+    "short_orders": 32,
+    "within24": 10,
+    "median_days": 2
+   },
+   {
+    "product": "platelets",
+    "orders": 78,
+    "unit": "units",
+    "orders_with_amounts": 75,
+    "ordered": 222,
+    "received": 223,
+    "deficit": 5,
+    "short_orders": 4,
+    "within24": 4,
+    "median_days": 1
+   },
+   {
+    "product": "ffp",
+    "orders": 1,
+    "unit": "units",
+    "orders_with_amounts": 1,
+    "ordered": 2,
+    "received": 2,
+    "deficit": 0,
+    "short_orders": 0,
+    "within24": 0,
+    "median_days": 1
+   }
+  ],
+  "by_month": [
+   {
+    "month": "2026-02",
+    "orders": 27,
+    "prbc": 20,
+    "platelets": 7,
+    "apheresis": 0,
+    "ffp": 0,
+    "cryo": 0,
+    "whole": 0,
+    "prbc_ordered": 4840,
+    "prbc_received": 4550,
+    "prbc_short": 340,
+    "platelets_ordered": 18,
+    "platelets_received": 19,
+    "platelets_short": 1,
+    "median_days": 2
+   },
+   {
+    "month": "2026-03",
+    "orders": 17,
+    "prbc": 12,
+    "platelets": 5,
+    "apheresis": 0,
+    "ffp": 0,
+    "cryo": 0,
+    "whole": 0,
+    "prbc_ordered": 2900,
+    "prbc_received": 3000,
+    "prbc_short": 0,
+    "platelets_ordered": 14,
+    "platelets_received": 13,
+    "platelets_short": 1,
+    "median_days": 2
+   },
+   {
+    "month": "2026-04",
+    "orders": 75,
+    "prbc": 41,
+    "platelets": 33,
+    "apheresis": 0,
+    "ffp": 1,
+    "cryo": 0,
+    "whole": 0,
+    "prbc_ordered": 9105,
+    "prbc_received": 8920,
+    "prbc_short": 820,
+    "platelets_ordered": 96,
+    "platelets_received": 96,
+    "platelets_short": 2,
+    "median_days": 1
+   },
+   {
+    "month": "2026-05",
+    "orders": 20,
+    "prbc": 15,
+    "platelets": 5,
+    "apheresis": 0,
+    "ffp": 0,
+    "cryo": 0,
+    "whole": 0,
+    "prbc_ordered": 3400,
+    "prbc_received": 3130,
+    "prbc_short": 320,
+    "platelets_ordered": 15,
+    "platelets_received": 15,
+    "platelets_short": 0,
+    "median_days": 1
+   },
+   {
+    "month": "2026-06",
+    "orders": 63,
+    "prbc": 41,
+    "platelets": 21,
+    "apheresis": 0,
+    "ffp": 0,
+    "cryo": 0,
+    "whole": 0,
+    "prbc_ordered": 10560,
+    "prbc_received": 9866,
+    "prbc_short": 1200,
+    "platelets_ordered": 60,
+    "platelets_received": 61,
+    "platelets_short": 1,
+    "median_days": 2
+   },
+   {
+    "month": "2026-07",
+    "orders": 17,
+    "prbc": 11,
+    "platelets": 6,
+    "apheresis": 0,
+    "ffp": 0,
+    "cryo": 0,
+    "whole": 0,
+    "prbc_ordered": 3370,
+    "prbc_received": 2470,
+    "prbc_short": 950,
+    "platelets_ordered": 16,
+    "platelets_received": 16,
+    "platelets_short": 0,
+    "median_days": 2
+   },
+   {
+    "month": "2026-09",
+    "orders": 1,
+    "prbc": 0,
+    "platelets": 1,
+    "apheresis": 0,
+    "ffp": 0,
+    "cryo": 0,
+    "whole": 0,
+    "prbc_ordered": 0,
+    "prbc_received": 0,
+    "prbc_short": 0,
+    "platelets_ordered": 3,
+    "platelets_received": 3,
+    "platelets_short": 0,
+    "median_days": 3
+   }
+  ],
+  "title": "Paediatric cancer patients at MTRH, transfusion orders",
+  "notes": [
+   "1 order lists more than one product; each is counted under the first product ticked.",
+   "1 order was entered in a different unit from the rest of their product (for example platelets in ml); they are counted as orders but left out of the amounts.",
+   "Months with fewer than 5 orders are shown but are too small to compare: 2026-09."
+  ]
+ }
+}

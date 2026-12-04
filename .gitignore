@@ -8,3 +8,7 @@ uhai_app.db-shm
 
 # Local editor settings
 .claude/
+
+# Patient-level REDCap exports (patient IDs, dates of birth). Only the totals
+# built by tools/build_reports.py (app/data/reports.json) are committed.
+Docs/Patient Transfusion Data*.csv

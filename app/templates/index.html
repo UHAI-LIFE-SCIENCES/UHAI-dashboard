@@ -17,7 +17,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
 
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
     <!-- Chart.js and Leaflet (pinned) -->
@@ -68,16 +68,9 @@
                 <li><a href="#/distribution" data-route="distribution">Distribution</a></li>
                 <li><a href="#/transfusions" data-route="transfusions">Transfusions</a></li>
                 <li><a href="#/map" data-route="map">Map</a></li>
-                <li class="dn__more">
-                    <button type="button" class="dn__more-btn" aria-expanded="false" aria-controls="more-menu" data-more>
-                        More <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-                    </button>
-                    <ul class="dn__menu" id="more-menu" hidden>
-                        <li><a href="#/forecast" data-route="forecast">Forecast <span class="tag">Prototype</span></a></li>
-                        <li><a href="#/inventory" data-route="inventory">Inventory</a></li>
-                        <li><a href="#/about" data-route="about">About the data</a></li>
-                    </ul>
-                </li>
+                <li><a href="#/forecast" data-route="forecast">Forecast</a></li>
+                <li><a href="#/inventory" data-route="inventory">Inventory</a></li>
+                <li><a href="#/about" data-route="about">About the data</a></li>
             </ul>
         </nav>
     </header>
@@ -101,6 +94,8 @@
     <script src="{{ url_for('static', filename='js/forecast_prototype.js') }}"></script>
     <script src="{{ url_for('static', filename='js/ui.js') }}"></script>
     <script src="{{ url_for('static', filename='js/explorer.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/workspace.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/views.js') }}"></script>
     <script src="{{ url_for('static', filename='js/pages.js') }}"></script>
     <script src="{{ url_for('static', filename='js/inventory.js') }}"></script>
     <script src="{{ url_for('static', filename='js/app.js') }}"></script>
